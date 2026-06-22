@@ -657,7 +657,7 @@ footer{background:var(--navy);color:#fff;padding:clamp(50px,7vw,80px) 0 130px}
   if(hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
   if(window.Lenis && !reduce){
-    var lenis = new Lenis({ duration:1.15, easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));}, smoothWheel:true });
+    var lenis = new Lenis({lerp:0.2, wheelMultiplier:1, smoothWheel:true, syncTouch:false});
     if(hasGSAP){
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function(time){ lenis.raf(time*1000); });
